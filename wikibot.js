@@ -16,11 +16,30 @@ function fadeIn(el) {
   requestAnimationFrame(() => requestAnimationFrame(() => { el.style.opacity = '1'; }));
 }
 
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+async function fetchWikiLinks(word) {
+  const url = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(word)}&prop=links&pllimit=500&plnamespace=0&format=json&origin=*`;
+  const res = await fetch(url);
+  const data = await res.json();
+  const pages = data?.query?.pages ?? {};
+  const links = [];
+  for (const page of Object.values(pages)) {
+    if (Array.isArray(page.links)) links.push(...page.links.map(l => l.title));
+  }
+  return shuffle(links).slice(0, 50);
+}
+
 async function visit(word) {
   try {
-    const res = await fetch(`/api/wiki?word=${encodeURIComponent(word)}`);
-    const text = (await res.text()).trim();
-    const wikis = text ? text.split(', ').filter(Boolean) : [];
+    const wikis = await fetchWikiLinks(word);
 
     if (wikis.length < 2) {
       setTimeout(() => {
