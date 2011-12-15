@@ -1,0 +1,8 @@
+{
+  "name": "fratura",
+  "version": "2.0.0",
+  "scripts": {
+    "start": "bun run server.ts",
+    "dev": "bun --hot run server.ts"
+  }
+}
