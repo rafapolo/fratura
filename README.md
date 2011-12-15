@@ -4,6 +4,8 @@ A Wikipedia crawler that thinks out loud. It starts with a seed word, fetches al
 
 The intent is not to find anything. It is to drift.
 
+Originally created for an exhibition in Rio de Janeiro, where it was projected onto the roof of the venue.
+
 ## Structure
 
 - `server.ts` — Bun HTTP server. Serves static files and proxies Wikipedia's JSON API at `/api/wiki?word=`. Shuffles and caps results to 50 links per call.
